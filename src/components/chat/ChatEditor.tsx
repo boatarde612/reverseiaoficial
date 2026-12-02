@@ -75,6 +75,10 @@ function describe(step: PlanStep): string {
   if (step.tool === "time-remap") parts.push(`${s.mode}${s.mode === "slow" || s.mode === "fast" ? ` ${s.speed}x` : ""}`);
   if (step.tool === "tracking") parts.push(s.mode === "frame" ? `enquadramento ${s.aspect}` : "marcar objeto");
   if (step.tool === "reverse") parts.push(String({ silence: "áudio só na ida", reverse: "áudio invertido", none: "sem áudio" }[s.audio as string]));
+  if (step.tool === "static-morph") parts.push(`ruído ${s.noise} · morph ${s.morph}`);
+  if (step.tool === "glow-cc") parts.push(`raio ${s.radius} px · glow ${s.intensity}`);
+  if (step.tool === "crimson-cc") parts.push(`vermelho ${s.red} · contraste ${s.contrast.toFixed(2)} · brilho ${s.brightness.toFixed(2)}`);
+  if (step.tool === "block-glitch") parts.push(`blocos ${s.blockSize} px · deslocamento ${s.shift} px · chance ${s.chance}%`);
   return parts.filter(Boolean).join(" · ");
 }
 
@@ -291,7 +295,7 @@ export function ChatEditor() {
 
                 {m.resultUrl && (
                   <div className="mt-3 space-y-2">
-                    <video src={m.resultUrl} controls playsInline className="max-h-[60vh] w-full rounded-xl bg-surface" />
+                    <video src={m.resultUrl} controls playsInline preload="metadata" className="max-h-[60vh] w-full rounded-xl bg-surface" />
                     <Button asChild variant="hero" size="sm" className="w-full">
                       <a href={m.resultUrl} download={m.resultName}>
                         <Download /> BAIXAR VÍDEO

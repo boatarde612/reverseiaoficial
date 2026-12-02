@@ -3,7 +3,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import cover from "@/assets/reverse-ia-cover.webp";
 import { CreatorCard, FaqList, HowItWorks, SectionTitle, ToolsGrid } from "@/components/site/Sections";
-import { EditsShowcase, QualityCompare } from "@/components/site/Showcase";
+import { QualityCompare } from "@/components/site/Showcase";
 import { PageShell } from "@/components/site/SiteChrome";
 import { Button } from "@/components/ui/button";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "REVERSE IA BETA — Sua edição. Sem complicação." },
-      { name: "description", content: "Ferramentas inteligentes para transformar seus vídeos: Reverse, Smooth Reverse, Motion Blur, FPS MOD, qualidade, CC, Gelatina, rastreio de câmera, zoom e time remap direto no navegador." },
+      { name: "description", content: "Quatorze ferramentas para transformar vídeos no navegador: reverse, motion blur, FPS, qualidade, cores, glow, glitches, rastreio, zoom e time remap." },
       { property: "og:title", content: "REVERSE IA BETA — Sua edição. Sem complicação." },
       { property: "og:description", content: "Ferramentas inteligentes para transformar seus vídeos de futebol, animes e AMVs." },
       { property: "og:type", content: "website" },
@@ -62,12 +62,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <SectionTitle eyebrow="Vitrine" title="EDITS EM DESTAQUE" sub="Toque para assistir." />
-        <EditsShowcase />
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <SectionTitle eyebrow="10 ferramentas" title="Nossas ferramentas" sub="Cada uma com upload, configurações e processamento próprios." />
+        <SectionTitle eyebrow="14 ferramentas" title="Nossas ferramentas" sub="Cada uma com upload, configurações e processamento próprios." />
         <ToolsGrid />
       </section>
 

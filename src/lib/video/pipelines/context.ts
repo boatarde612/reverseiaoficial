@@ -28,8 +28,9 @@ export type Pipeline<S> = (ctx: PipelineContext, settings: S) => Promise<string>
 export const VIDEO_ENCODE = [
   "-c:v",
   "libx264",
+  // Faster encoding on phones; CRF 18 keeps the same visual-quality target.
   "-preset",
-  "veryfast",
+  "superfast",
   "-crf",
   "18",
   "-pix_fmt",

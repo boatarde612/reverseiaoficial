@@ -31,8 +31,19 @@ import {
   type ZoomSettings,
 } from "@/lib/video/pipelines/vision";
 import type { MediaInfo } from "@/lib/video/probe";
+import {
+  blockGlitchPipeline,
+  crimsonCcPipeline,
+  glowCcPipeline,
+  staticMorphPipeline,
+  type BlockGlitchSettings,
+  type CrimsonCcSettings,
+  type GlowCcSettings,
+  type StaticMorphSettings,
+} from "@/lib/video/pipelines/effects";
 
 import { Chips, Field, IntensityPicker, SliderField, SwitchField } from "./controls";
+import { EffectPreview } from "./EffectPreview";
 import { RegionSelector } from "./RegionSelector";
 
 export interface SettingsProps<S> {
@@ -459,6 +470,80 @@ const gelatina: ToolDefinition<GelatinaSettings> = {
   },
 };
 
+const percent = (v: number) => `${Math.round(v)}%`;
+const pixels = (v: number) => `${Math.round(v)} px`;
+const previewHint = "Aproximada — o MP4 final usa os filtros reais";
+
+const staticMorph: ToolDefinition<StaticMorphSettings> = {
+  defaults: { noise: 35, morph: 25, fast: true },
+  pipeline: staticMorphPipeline,
+  needsFrame: () => true,
+  ready: (s) => (s.noise === 0 && s.morph === 0 ? "Ative o ruído ou o morph." : null),
+  Settings: ({ value, onChange, frameUrl }) => (
+    <>
+      <Field label="Prévia animada" hint={previewHint}>
+        <EffectPreview kind="static" frameUrl={frameUrl} settings={value} />
+      </Field>
+      <SliderField label="Intensidade de ruído estático" value={value.noise} min={0} max={100} step={1} format={percent} onChange={(noise) => onChange({ ...value, noise })} />
+      <SliderField label="Intensidade do morph" value={value.morph} min={0} max={100} step={1} format={percent} onChange={(morph) => onChange({ ...value, morph })} />
+      <FastSwitch checked={value.fast} onChange={(fast) => onChange({ ...value, fast })} />
+    </>
+  ),
+};
+
+const glowCc: ToolDefinition<GlowCcSettings> = {
+  defaults: { radius: 12, intensity: 35, fast: true },
+  pipeline: glowCcPipeline,
+  needsFrame: () => true,
+  ready: () => null,
+  Settings: ({ value, onChange, frameUrl }) => (
+    <>
+      <Field label="Prévia" hint={previewHint}>
+        <EffectPreview kind="glow" frameUrl={frameUrl} settings={value} />
+      </Field>
+      <SliderField label="Raio do desfoque" value={value.radius} min={1} max={40} step={1} format={pixels} onChange={(radius) => onChange({ ...value, radius })} />
+      <SliderField label="Intensidade do glow" value={value.intensity} min={1} max={100} step={1} format={percent} onChange={(intensity) => onChange({ ...value, intensity })} />
+      <FastSwitch checked={value.fast} onChange={(fast) => onChange({ ...value, fast })} />
+    </>
+  ),
+};
+
+const crimsonCc: ToolDefinition<CrimsonCcSettings> = {
+  defaults: { red: 35, contrast: 1.12, brightness: -0.02, fast: true },
+  pipeline: crimsonCcPipeline,
+  needsFrame: () => true,
+  ready: (s) => (s.red === 0 && s.contrast === 1 && s.brightness === 0 ? "Escolha pelo menos um ajuste." : null),
+  Settings: ({ value, onChange, frameUrl }) => (
+    <>
+      <Field label="Prévia" hint={previewHint}>
+        <EffectPreview kind="crimson" frameUrl={frameUrl} settings={value} />
+      </Field>
+      <SliderField label="Intensidade do vermelho" value={value.red} min={0} max={100} step={1} format={percent} onChange={(red) => onChange({ ...value, red })} />
+      <SliderField label="Contraste" value={value.contrast} min={0.5} max={2} step={0.01} format={times} onChange={(contrast) => onChange({ ...value, contrast })} />
+      <SliderField label="Brilho" value={value.brightness} min={-0.5} max={0.5} step={0.01} format={(v) => v.toFixed(2)} onChange={(brightness) => onChange({ ...value, brightness })} />
+      <FastSwitch checked={value.fast} onChange={(fast) => onChange({ ...value, fast })} />
+    </>
+  ),
+};
+
+const blockGlitch: ToolDefinition<BlockGlitchSettings> = {
+  defaults: { blockSize: 48, shift: 24, chance: 25, fast: true },
+  pipeline: blockGlitchPipeline,
+  needsFrame: () => true,
+  ready: () => null,
+  Settings: ({ value, onChange, frameUrl }) => (
+    <>
+      <Field label="Prévia animada" hint={previewHint}>
+        <EffectPreview kind="block" frameUrl={frameUrl} settings={value} />
+      </Field>
+      <SliderField label="Tamanho do bloco" value={value.blockSize} min={8} max={160} step={4} format={pixels} onChange={(blockSize) => onChange({ ...value, blockSize })} />
+      <SliderField label="Intensidade do deslocamento" value={value.shift} min={1} max={100} step={1} format={pixels} onChange={(shift) => onChange({ ...value, shift })} />
+      <SliderField label="Chance de aplicar" value={value.chance} min={1} max={100} step={1} format={percent} onChange={(chance) => onChange({ ...value, chance })} />
+      <FastSwitch checked={value.fast} onChange={(fast) => onChange({ ...value, fast })} />
+    </>
+  ),
+};
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const TOOL_DEFS: Record<ToolId, ToolDefinition<any>> = {
   reverse,
@@ -471,4 +556,8 @@ export const TOOL_DEFS: Record<ToolId, ToolDefinition<any>> = {
   "cc-dark": ccDark,
   "smooth-reverse": smoothReverse,
   gelatina,
+  "static-morph": staticMorph,
+  "glow-cc": glowCc,
+  "crimson-cc": crimsonCc,
+  "block-glitch": blockGlitch,
 };

@@ -1,5 +1,12 @@
 # Roadmap
 
+## Atualização atual — velocidade e quatro efeitos
+- [ ] Remover somente “Edits em Destaque”, preservando o Antes e Depois
+- [ ] Criar Static Morph Overlay, Glow CC, Crimson CC e Block Glich com processamento real
+- [ ] Adicionar prévias e controles próprios, upload, validação, resultado e download
+- [ ] Otimizar processamento, atualizações de progresso e reprodução da prévia
+- [ ] Testar regras e fluxos ponta a ponta das quatro ferramentas
+
 ## Etapa 1 — Netlify (prioridade)
 - [x] Analisar estrutura e preparar build para Netlify (netlify.toml, testado localmente)
 - [x] Nome REVERSE IA BETA nos títulos e no logo

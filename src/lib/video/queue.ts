@@ -134,7 +134,13 @@ async function runJob({ job, file, info, run }: Pending) {
     async run(args, o) {
       if (isCancelled()) throw new Cancelled();
       patch(id, { stage: o.label, progress: o.from });
+      let lastPaint = 0;
       const r = await exec(args, (t) => {
+        const now = performance.now();
+        // FFmpeg can emit several progress lines per frame. Repainting at most
+        // ten times per second leaves more CPU for the actual video processing.
+        if (now - lastPaint < 100 && t < o.seconds) return;
+        lastPaint = now;
         const f = o.seconds > 0 ? Math.min(1, Math.max(0, t / o.seconds)) : 0;
         const p = o.from + (o.to - o.from) * f;
         if (!isCancelled()) patch(id, { progress: p });

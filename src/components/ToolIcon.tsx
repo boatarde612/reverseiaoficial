@@ -1,4 +1,19 @@
-import { Contrast, Waves, RotateCcw, Crosshair, Gauge, Repeat2, Sparkles, Timer, Wind, ZoomIn, type LucideProps } from "lucide-react";
+import {
+  Blocks,
+  Contrast,
+  Waves,
+  RotateCcw,
+  Crosshair,
+  Gauge,
+  Repeat2,
+  ScanLine,
+  Sparkles,
+  Sun,
+  Timer,
+  Wind,
+  ZoomIn,
+  type LucideProps,
+} from "lucide-react";
 
 import type { ToolId } from "@/lib/tools";
 
@@ -13,6 +28,10 @@ const ICONS: Record<ToolId, React.ComponentType<LucideProps>> = {
   "cc-dark": Contrast,
   "smooth-reverse": RotateCcw,
   gelatina: Waves,
+  "static-morph": ScanLine,
+  "glow-cc": Sun,
+  "crimson-cc": Contrast,
+  "block-glitch": Blocks,
 };
 
 export function ToolIcon({ id, ...props }: { id: ToolId } & LucideProps) {

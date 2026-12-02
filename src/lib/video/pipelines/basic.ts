@@ -86,7 +86,7 @@ export const rsmbPipeline: Pipeline<RsmbSettings> = async (ctx, s) => {
   const vf = [
     "setpts=PTS-STARTPTS",
     filter,
-    `minterpolate=fps=${fps * sub}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff`,
+    `minterpolate=fps=${fps * sub}:${s.fast ? FPS_MODES.fast : FPS_MODES.precise}:scd=fdiff`,
     `tmix=frames=${sub}:weights='${weights}'`,
     `fps=${fps}`,
     EVEN,
@@ -317,7 +317,7 @@ export const smoothReversePipeline: Pipeline<SmoothReverseSettings> = async (ctx
   const vf = [
     `setpts='(${piecewiseExpr(map, "T")})/TB'`,
     // Real in-between frames in the slowed turn instead of duplicated frames.
-    `minterpolate=fps=${fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff`,
+    `minterpolate=fps=${fps}:${s.fast ? FPS_MODES.fast : FPS_MODES.precise}:scd=fdiff`,
     EVEN,
   ].join(",");
   await ctx.run(

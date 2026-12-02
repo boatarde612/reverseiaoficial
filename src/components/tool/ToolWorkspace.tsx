@@ -165,6 +165,7 @@ export function ToolWorkspace({ tool }: { tool: ToolMeta }) {
             playsInline
             muted
             loop
+            preload="metadata"
             className="aspect-video w-full bg-background object-contain"
           />
         ) : (
@@ -238,8 +239,7 @@ export function ToolWorkspace({ tool }: { tool: ToolMeta }) {
           <Settings value={settings} onChange={setSettings} info={info} frameUrl={upload?.frameUrl ?? null} />
           {tool.heavy && (
             <p className="text-xs text-muted-foreground">
-              Esta ferramenta calcula o movimento de cada quadro no seu aparelho e pode levar vários minutos em
-              vídeos longos.
+              Esta ferramenta processa cada quadro no seu aparelho e pode levar vários minutos em vídeos longos.
             </p>
           )}
         </div>
@@ -289,7 +289,7 @@ export function ToolWorkspace({ tool }: { tool: ToolMeta }) {
             <div className="p-4 pb-3">
               <h2 className="eyebrow">Resultado</h2>
             </div>
-            <video src={job.result.url} controls playsInline loop autoPlay muted className="aspect-video w-full bg-background object-contain" />
+            <video src={job.result.url} controls playsInline loop autoPlay muted preload="metadata" className="aspect-video w-full bg-background object-contain" />
             <div className="space-y-4 p-4">
               <dl className="grid grid-cols-3 gap-3 text-xs text-muted-foreground">
                 <Meta k="Duração" v={job.result.info ? formatDuration(job.result.info.duration) : "—"} />

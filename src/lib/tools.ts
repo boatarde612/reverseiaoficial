@@ -1,6 +1,20 @@
 // Tool catalogue: metadata only (safe for SSR). Processing lives in src/lib/video/pipelines.
 
-export type ToolId = "reverse" | "rsmb" | "fps-mod" | "qualidade" | "tracking" | "zoom" | "time-remap" | "cc-dark" | "smooth-reverse" | "gelatina";
+export type ToolId =
+  | "reverse"
+  | "rsmb"
+  | "fps-mod"
+  | "qualidade"
+  | "tracking"
+  | "zoom"
+  | "time-remap"
+  | "cc-dark"
+  | "smooth-reverse"
+  | "gelatina"
+  | "static-morph"
+  | "glow-cc"
+  | "crimson-cc"
+  | "block-glitch";
 
 export interface ToolMeta {
   id: ToolId;
@@ -90,6 +104,38 @@ export const TOOLS: ToolMeta[] = [
     name: "GELATINA",
     tagline: "Deformação elástica",
     description: "Ondula e balança a imagem como gelatina, no vídeo todo ou num trecho.",
+    maxSeconds: 60,
+    heavy: true,
+  },
+  {
+    id: "static-morph",
+    name: "STATIC MORPH OVERLAY",
+    tagline: "Ruído estático e morph",
+    description: "Mistura ruído temporal com bandas que se deformam e se movem de verdade.",
+    maxSeconds: 60,
+    heavy: true,
+  },
+  {
+    id: "glow-cc",
+    name: "GLOW CC",
+    tagline: "Brilho suave cinematográfico",
+    description: "Desfoque gaussiano mesclado à imagem original, preservando as cores naturais.",
+    maxSeconds: 60,
+    heavy: false,
+  },
+  {
+    id: "crimson-cc",
+    name: "CRIMSON CC",
+    tagline: "Vermelho cinematográfico",
+    description: "Reforça o canal vermelho e ajusta contraste e brilho para um visual carmesim.",
+    maxSeconds: 60,
+    heavy: false,
+  },
+  {
+    id: "block-glitch",
+    name: "BLOCK GLICH",
+    tagline: "Glitch digital por blocos",
+    description: "Desloca blocos retangulares do vídeo com tamanho, intensidade e chance configuráveis.",
     maxSeconds: 60,
     heavy: true,
   },

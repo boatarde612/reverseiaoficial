@@ -38,6 +38,10 @@ export const SETTINGS_SCHEMAS = {
     until: z.number().min(0),
     fast: z.boolean(),
   }),
+  "static-morph": z.object({ noise: z.number().min(0).max(100), morph: z.number().min(0).max(100), fast: z.boolean() }),
+  "glow-cc": z.object({ radius: z.number().min(1).max(40), intensity: z.number().min(1).max(100), fast: z.boolean() }),
+  "crimson-cc": z.object({ red: z.number().min(0).max(100), contrast: z.number().min(0.5).max(2), brightness: z.number().min(-0.5).max(0.5), fast: z.boolean() }),
+  "block-glitch": z.object({ blockSize: z.number().min(8).max(160), shift: z.number().min(1).max(100), chance: z.number().min(1).max(100), fast: z.boolean() }),
   tracking: z.object({
     mode: z.enum(["frame", "object"]),
     box,
@@ -72,13 +76,32 @@ export const PLAN_DEFAULTS: { [K in ToolId]: z.infer<(typeof SETTINGS_SCHEMAS)[K
   "cc-dark": { ...CC_DARK_PRESET },
   "smooth-reverse": { turnSpeed: 0.4, transition: 0.4, fast: true },
   gelatina: { style: "wave", intensity: 20, speed: 1.5, range: "all", at: 0, until: 1, fast: true },
+  "static-morph": { noise: 35, morph: 25, fast: true },
+  "glow-cc": { radius: 12, intensity: 35, fast: true },
+  "crimson-cc": { red: 35, contrast: 1.12, brightness: -0.02, fast: true },
+  "block-glitch": { blockSize: 48, shift: 24, chance: 25, fast: true },
   tracking: { mode: "frame", box: null, aspect: "9:16", smoothness: "mid" },
   zoom: { mode: "in", intensity: 20, transition: 0.6, period: 0.5, box: null, fast: true },
   "time-remap": { mode: "slow", speed: 0.5, rampSlow: 0.3, rampFast: 2, at: 0.5, until: 1, transition: 0.3, interpolate: true },
 };
 
 /** Processing order for combos: framing first, then speed, then look, motion effects last. */
-export const COMBO_ORDER: ToolId[] = ["tracking", "zoom", "time-remap", "reverse", "smooth-reverse", "qualidade", "cc-dark", "gelatina", "rsmb", "fps-mod"];
+export const COMBO_ORDER: ToolId[] = [
+  "tracking",
+  "zoom",
+  "time-remap",
+  "reverse",
+  "smooth-reverse",
+  "qualidade",
+  "cc-dark",
+  "glow-cc",
+  "crimson-cc",
+  "gelatina",
+  "static-morph",
+  "block-glitch",
+  "rsmb",
+  "fps-mod",
+];
 
 export type SettingValue = string | number | boolean | { x: number; y: number; w: number; h: number } | null;
 export interface PlanStep {
